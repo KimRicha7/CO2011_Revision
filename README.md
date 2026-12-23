@@ -9,6 +9,9 @@ Web ôn thi một file (`index.html`), chạy offline hoặc trên GitHub Pages.
 - 7 chương lý thuyết (tiếng Việt, giữ thuật ngữ tiếng Anh), ví dụ có lời giải, 15 công cụ tương tác
   (mô phỏng DFA/NFA, BTCQ, tập con, tối tiểu hóa, sai phân, mạng nhện, Markov, logistic, mặt phẳng pha,
   Lotka–Volterra, SIR, khai thác, kiểm tra lịch trực bằng automata, mô phỏng fatigue).
+- 46 bài tập mẫu giải từng bước (hình dung, lời giải, tự soát, mẹo, bẫy, tự thử) và bảng “thấy gì thì làm gì” cho từng chương.
+- Cheat sheet A4 ngang hai mặt: xem trước và tải PDF ngay trên trang.
+- Nền sáng / nền tối.
 - 258 câu trắc nghiệm có đáp án và giải thích: 107 câu Automata, 60 câu Hệ động lực, 91 câu bổ sung
   (đề 213/233/241/HK251/HK252, bài tập chương 4, Phụ lục A của brief, câu về bài tập lớn).
 - Thi thử 25 câu / 90 phút, ôn câu sai, cheat sheet mở bên cạnh ở mọi chế độ.

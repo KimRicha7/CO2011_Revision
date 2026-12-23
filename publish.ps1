@@ -35,7 +35,7 @@ $UserId = gh api user --jq .id
 if (-not (Test-Path .git)) { git init -b main; Stop-IfFailed 'git init' }
 if (-not (git config user.name))  { git config user.name $User }
 if (-not (git config user.email)) { git config user.email "$UserId+$User@users.noreply.github.com" }
-git add index.html README.md publish.ps1 .nojekyll
+git add index.html README.md publish.ps1 .nojekyll CheatSheet_A4_CO2011.pdf
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit -m 'Update CO2011 revision site'; Stop-IfFailed 'git commit' }
 
