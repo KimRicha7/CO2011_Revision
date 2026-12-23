@@ -1,6 +1,6 @@
 # Ôn thi cuối kỳ CO2011 · Mô hình hóa toán học (HK261)
 
-Web ôn thi một file (`index.html`), chạy offline hoặc trên GitHub Pages.
+Mở `index.html` để ôn offline (giữ thư mục `bg` bên cạnh để có ảnh nền), hoặc dùng trên GitHub Pages.
 
 **Phạm vi:** Automata & ngôn ngữ hình thức · Hệ động lực (rời rạc, liên tục) · Bài tập lớn IAP (M1–M5).
 **Đề dự kiến:** 25 câu trắc nghiệm · 90 phút.
@@ -12,9 +12,10 @@ Web ôn thi một file (`index.html`), chạy offline hoặc trên GitHub Pages.
 - 46 bài tập mẫu giải từng bước (hình dung, lời giải, tự soát, mẹo, bẫy, tự thử) và bảng “thấy gì thì làm gì” cho từng chương.
 - Cheat sheet A4 ngang hai mặt: xem trước và tải PDF ngay trên trang.
 - Nền sáng / nền tối.
-- 258 câu trắc nghiệm có đáp án và giải thích: 107 câu Automata, 60 câu Hệ động lực, 91 câu bổ sung
-  (đề 213/233/241/HK251/HK252, bài tập chương 4, Phụ lục A của brief, câu về bài tập lớn).
-- Thi thử 25 câu / 90 phút, ôn câu sai, cheat sheet mở bên cạnh ở mọi chế độ.
+- 336 câu trắc nghiệm có đáp án và giải thích: 107 câu Automata, 60 câu Hệ động lực, 169 câu bổ sung
+  (đề thi cũ HK172 đến HK252, bài tập chương 4, Phụ lục A của brief, câu về bài tập lớn).
+- Luyện theo chương: chọn 10 đến 15 câu mỗi lượt, xem đáp án ngay hoặc sau khi nộp.
+- Thi thử 25 câu / 90 phút (ưu tiên đề thi cũ, hạn chế trùng câu), ôn câu sai, cheat sheet mở bên cạnh ở mọi chế độ.
 - Tiến độ lưu trong trình duyệt (localStorage) của từng thiết bị.
 
 ## Cập nhật
