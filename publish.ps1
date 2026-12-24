@@ -35,7 +35,7 @@ $UserId = gh api user --jq .id
 if (-not (Test-Path .git)) { git init -b main; Stop-IfFailed 'git init' }
 if (-not (git config user.name))  { git config user.name $User }
 if (-not (git config user.email)) { git config user.email "$UserId+$User@users.noreply.github.com" }
-git add index.html README.md publish.ps1 .nojekyll CheatSheet_A4_CO2011.pdf bg
+git add index.html README.md publish.ps1 .nojekyll CheatSheet_A4_CO2011.pdf bg video
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { git commit -m 'Update CO2011 revision site'; Stop-IfFailed 'git commit' }
 
@@ -47,6 +47,7 @@ if (-not $HasOrigin) {
     gh repo create "$User/$RepoName" --public --source . --remote origin --description 'CO2011 Mathematical Modeling - final exam revision'
     Stop-IfFailed 'creating the repo'
 }
+git config http.postBuffer 524288000   # the videos make the first push about 85 MB
 git push -u origin main
 Stop-IfFailed 'git push'
 

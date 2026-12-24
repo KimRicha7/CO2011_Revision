@@ -1,6 +1,6 @@
 # Ôn thi cuối kỳ CO2011 · Mô hình hóa toán học (HK261)
 
-Mở `index.html` để ôn offline (giữ thư mục `bg` bên cạnh để có ảnh nền), hoặc dùng trên GitHub Pages.
+Mở `index.html` để ôn offline (giữ thư mục `bg` và `video` bên cạnh để có ảnh nền và video), hoặc dùng trên GitHub Pages.
 
 **Phạm vi:** Automata & ngôn ngữ hình thức · Hệ động lực (rời rạc, liên tục) · Bài tập lớn IAP (M1–M5).
 **Đề dự kiến:** 25 câu trắc nghiệm · 90 phút.
@@ -20,3 +20,6 @@ Mở `index.html` để ôn offline (giữ thư mục `bg` bên cạnh để có
 
 ## Cập nhật
 Chép đè `index.html` mới vào thư mục này rồi chạy lại `publish.ps1` trong PowerShell.
+
+## Video
+7 video bài giảng trong thư mục `video`, phụ đề tiếng Việt. Nhạc: Beethoven, Mozart (phạm vi công cộng), bản nhạc từ Mutopia Project (CC0). Piano samples: Salamander Grand Piano by Alexander Holm, CC BY 3.0.

@@ -172,6 +172,8 @@ h4.part{font-size:18px;color:var(--g);margin:24px 0 8px;padding-top:14px;border-
 .symgrp h4{margin:18px 0 0}[hidden]{display:none!important}
 @media (max-width:700px){table.sym td:first-child{white-space:normal;min-width:84px}table.sym td{min-width:110px}header.top .btn{padding-left:9px;padding-right:9px}}
 header.top .btn{white-space:nowrap}@media (max-width:700px){header.top{gap:6px}header.top .logo span{font-size:13px}header.top .btn{font-size:12px}}
+
+.vid{margin:14px 0 22px;max-width:860px}.vid video{display:block;width:100%;aspect-ratio:16/9;background:#0f1a18;border-radius:12px;border:1px solid var(--line)}.vid figcaption{font-size:14px;color:var(--mut);margin-top:7px}.viderr{color:var(--no,#b3402f);font-size:14px}
 </style></head>
 <body>
 <div id="bg" aria-hidden="true"></div><div id="mapname" aria-hidden="true"></div>
@@ -604,6 +606,7 @@ function buildSide() {
    <a href="#wrong" data-k="wrong"><span class="r">✗</span><span>Ôn câu sai <span id="wrongN"></span></span></a>
    <a href="#practice" data-k="practice"><span class="r">✎</span><span>Bài tập mẫu & mẹo</span></a>
    <a href="#a4" data-k="a4"><span class="r">▤</span><span>Cheat sheet A4 để chép</span></a>
+   <a href="#videos" data-k="videos"><span class="r">▶</span><span>Video bài giảng</span></a>
    <a href="#symbols" data-k="symbols"><span class="r">Σ</span><span>Ký hiệu & từ vựng đề thi</span></a></div>`;
   for (const [p, name] of parts) {
     h += `<h4>${name}</h4><div class="nav">`;
@@ -676,7 +679,7 @@ function viewHome() {
   const src = k => D.Q.filter(q => q.src.startsWith(k)).length;
   V.innerHTML = `${header('CO2011 · Mathematical Modeling · HK261', 'Ôn thi cuối kỳ: Automata, Hệ động lực & Bài tập lớn', 'Đề dự kiến: 25 câu trắc nghiệm · 90 phút · phạm vi Automata, Dynamical Systems và nội dung 4 module của bài tập lớn IAP')}
   <div class="hero"><b>Cách dùng nhanh.</b> Câu hỏi bằng <b>tiếng Anh</b> như đề thật; bí chỗ nào thì bấm <b>Xem bản tiếng Việt</b> ở câu đó, hoặc nút <b>Đề: EN</b> trên cùng để đổi tất cả. Mỗi chương có <b>Lý thuyết</b> (định nghĩa từng ký hiệu, giải thích chi tiết bằng tiếng Việt, ví dụ giải sẵn, công cụ tương tác), <b>Bài tập mẫu</b> giải từng bước, <b>Luyện 10–15 câu</b>, <b>Trắc nghiệm</b> (cả đề hoặc từng câu, có giải thích) và <b>Đáp án</b>. Nút <b>Cheat sheet</b> trên cùng mở bảng công thức bên cạnh ở mọi chế độ; mỗi câu có nút gợi ý nhảy tới đúng mục. Câu làm sai được lưu vào <b>Ôn câu sai</b>. Tiến độ lưu trên thiết bị này.
-  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#exam">Bắt đầu thi thử 25 câu</a><a class="btn" href="#c1">Học từ chương I</a><a class="btn" href="#c7">Bài tập lớn IAP</a></div></div>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#exam">Bắt đầu thi thử 25 câu</a><a class="btn" href="#videos">Xem video bài giảng</a><a class="btn" href="#c1">Học từ chương I</a><a class="btn" href="#c7">Bài tập lớn IAP</a></div></div>
   <div class="cards">
    <div class="card"><div class="big">${tot}</div><h3>câu trắc nghiệm</h3><p>${src('Bộ 107')} câu Automata + ${src('Bộ 60')} câu Hệ động lực (từ tài liệu đã gõ lại), ${tot - src('Bộ 107') - src('Bộ 60')} câu từ đề thi cũ, bài tập và bài tập lớn</p></div>
    <div class="card"><div class="big">${done}</div><h3>đã làm</h3><p>${okc} đúng · ${done - okc} sai lần gần nhất</p></div>
@@ -688,6 +691,17 @@ function viewHome() {
   $('#resetAll').onclick = () => { if (confirm('Xóa toàn bộ tiến độ và danh sách câu sai trên thiết bị này?')) { prog = {}; wrong = {}; store.set('prog', prog); store.set('wrong', wrong); updateSide(); viewHome(); } };
 }
 
+// ---------- lecture videos (video/chN.mp4, loaded only when played) ----------
+const VID = { 1: ['Ngôn ngữ & biểu thức chính quy', '4:52', 'Mozart, K. 331'], 2: ['NFA → DFA (subset construction)', '8:11', 'Beethoven, Op. 13 và Op. 79'], 3: ['Tối tiểu hóa DFA', '4:07', 'Beethoven, Für Elise'], 4: ['Hệ rời rạc & điểm cân bằng', '3:45', 'Beethoven, Op. 49 số 1 và Op. 79'], 5: ['Đồ thị mạng nhện & ổn định', '4:04', 'Beethoven, Op. 49'], 6: ['Mặt phẳng pha', '3:36', 'Beethoven, Op. 79 và Für Elise'], 7: ['Bài tập lớn IAP (M1–M4)', '3:50', 'Mozart, K. 331'] };
+const videoBox = n => `<figure class="vid"><video controls preload="none" playsinline poster="video/ch${n}.webp" src="video/ch${n}.mp4" aria-label="Video bài giảng: ${VID[n][0]}"></video><figcaption><b>${VID[n][0]}</b> · ${VID[n][1]} · phụ đề tiếng Việt · nhạc: ${VID[n][2]}</figcaption></figure>`;
+document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') $$('video').forEach(v => { if (v !== e.target) v.pause(); }); }, true);
+document.addEventListener('error', e => { const v = e.target; if (v.tagName === 'VIDEO' && !v.dataset.err) { v.dataset.err = 1; v.insertAdjacentHTML('afterend', '<p class="viderr">Không tải được video. Kiểm tra mạng, hoặc nếu mở file trên máy thì giữ thư mục <code>video</code> cạnh <code>index.html</code>.</p>'); } }, true);
+function viewVideos() {
+  markNav('videos');
+  V.innerHTML = header('Bài giảng', 'Video 7 chương', 'Mỗi video: giải thích ký hiệu, một ví dụ từng bước, rồi một câu kiểu đề thi bằng tiếng Anh có thời gian tự làm') +
+    CH.map(c => `<section><h2>Chương ${c.roman}. ${c.short}</h2>${videoBox(c.id)}<p><a href="#c${c.id}">Đọc lý thuyết</a> · <a href="#luyen/${c.id}">Luyện 10–15 câu</a></p></section>`).join('') +
+    `<p class="subsrc">Nhạc: Beethoven và Mozart (phạm vi công cộng), bản nhạc từ Mutopia Project (CC0). Tiếng piano: Salamander Grand Piano, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>`;
+}
 function chapterTop(c, tab) {
   const t = (k, n) => `<a href="#c${c.id}/${k}" class="${tab === k ? 'act' : ''}">${n}</a>`;
   return `${header(`${chLabel(c)} &nbsp;/&nbsp; ${c.part}`, c.title, c.src)}<nav class="tabs">${t('theory', 'Lý thuyết')}${t('practice', 'Bài tập mẫu')}<a href="#luyen/${c.id}">Luyện 10–15 câu</a>${t('mcq', 'Trắc nghiệm')}${t('ans', 'Đáp án')}</nav>`;
@@ -709,7 +723,7 @@ function viewTheory(c) {
   const toc = `<details class="toc"><summary>Trong chương này · ${c.sections.length}</summary><ol>${c.sections.map((s, i) => `<li><a href="javascript:void 0" data-go="s${i}">${s.h}</a></li>`).join('')}</ol></details>`;
   const body = c.sections.map((s, i) => `<section class="sec" id="s${i}"><h2><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${s.h}</span></h2>${symBox(s)}<h4 class="part">Giải thích chi tiết</h4>${s.more}<h4 class="part">Tóm tắt, công thức và công cụ</h4>${s.html}</section>`).join('');
   const nxt = `<div class="pager"><span></span><a class="btn pri" href="#c${c.id}/mcq">Luyện tập chương này →</a></div>`;
-  V.innerHTML = chapterTop(c, 'theory') + toc + body + nxt; hydrate(V);
+  V.innerHTML = chapterTop(c, 'theory') + videoBox(c.id) + toc + body + nxt; hydrate(V);
   $$('[data-go]', V).forEach(a => a.onclick = () => document.getElementById(a.dataset.go).scrollIntoView({ behavior: 'smooth' }));
 }
 
@@ -1013,6 +1027,7 @@ function route() {
   else if (a === 'practice') viewPracticeIndex();
   else if (a === 'a4') viewA4();
   else if (a === 'symbols') viewSymbols();
+  else if (a === 'videos') viewVideos();
   else if (a === 'search') viewSearch(h.slice(7));
   else if (/^c\d$/.test(a) && CHBY[+a.slice(1)]) {
     const ch = CHBY[+a.slice(1)]; markNav(a);
